@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Status</title>
+
+<style>
+body {
+    font-family: Arial;
+    background:#f4f4f4;
+    text-align:center;
+    padding-top:100px;
+}
+
+.card {
+    width:350px;
+    margin:auto;
+}
+
+h2 { color:#f0ae07;; margin-bottom:20px; }
+
+.info { margin:10px 0; }
+
+button {
+    margin-top:20px;
+    padding:12px 25px;
+    border-radius:25px;
+    border:none;
+    background:#f0ae07;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Salut, $(username) !</h2>
+
+<div class="info">Adresse IP : $(ip)</div>
+<div class="info">Temps connecté : $(uptime)</div>
+<div class="info">Bytes téléchargés : $(bytes-in-nice)</div>
+<div class="info">Bytes envoyés : $(bytes-out-nice)</div>
+
+<form action="$(link-logout)" method="post">
+<button type="submit">Se déconnecter | Log out</button>
+</form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title id="title"></title>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+<meta name="theme-color" content="#0d5c42" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --mint:       #3a3936;
+    --mint-light: #e6faf3;
+    --mint-pale:  #3a3936;
+    --mint-mid:   #f0ae07;
+    --green-dark: #3a3936;
+    --green-deep: #3a3936;
+    --green-mid:  #3a3936;
+    --white:      #ffffff;
+    --off-white:  #f4faf7;
+    --text-dark:  #082a1e;
+    --text-mid:   #3a3936;
+    --text-soft:  #3a3936;
+    --border:     rgba(7, 9, 8, 0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* animated background blobs */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(62,207,142,0.13) 0%, transparent 70%);
+    animation: float1 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -150px; left: -150px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,184,122,0.1) 0%, transparent 70%);
+    animation: float2 10s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  /* grid pattern background */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(62,207,142,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(62,207,142,0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes float1 {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50%       { transform: translate(-30px, 40px) scale(1.1); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translate(0,0) scale(1); }
+    50%       { transform: translate(40px, -30px) scale(1.08); }
+  }
+
+  /* ── CARD ─────────────────────────────────────── */
+  .main {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 460px;
+    animation: cardIn 0.6s cubic-bezier(.34,1.45,.64,1) forwards;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: scale(0.92) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .box {
+    background: var(--white);
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 30px 70px rgba(10,61,46,0.15), 0 2px 8px rgba(10,61,46,0.06);
+    position: relative;
+  }
+
+  /* top gradient bar */
+  .box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--mint-mid), var(--mint-light));
+  }
+
+  /* decorative + watermark */
+  .box::after {
+    content: '+';
+    position: absolute;
+    right: -15px; bottom: -25px;
+    font-size: 16rem;
+    font-weight: 200;
+    color: rgba(62,207,142,0.04);
+    line-height: 1;
+    pointer-events: none;
+    font-family: 'DM Serif Display', serif;
+    user-select: none;
+  }
+
+  /* ── HEADER ZONE ─────────────────────────────── */
+  .card-header {
+    background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-deep) 100%);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 30px,
+      rgba(62,207,142,0.03) 30px,
+      rgba(62,207,142,0.03) 31px
+    );
+    pointer-events: none;
+  }
+
+  /* avatar circle */
+  .avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    background: rgba(62,207,142,0.15);
+    border: 2px solid rgba(62,207,142,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .avatar svg {
+    width: 36px; height: 36px;
+    fill: var(--mint);
+  }
+
+  /* disconnected pulse ring */
+  .avatar::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(196,98,58,0.4);
+    animation: ringPulse 2.5s ease-in-out infinite;
+  }
+
+  @keyframes ringPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50%       { opacity: 0; transform: scale(1.15); }
+  }
+
+  #user {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--white);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: rgba(196,98,58,0.18);
+    border: 1px solid rgba(196,98,58,0.4);
+    border-radius: 50px;
+    padding: 0.3rem 0.9rem;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #f4a07a;
+    position: relative;
+    z-index: 1;
+  }
+
+  .status-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #e07050;
+    flex-shrink: 0;
+  }
+
+  /* ── STATS TABLE ─────────────────────────────── */
+  .card-body {
+    padding: 1.75rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stats-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(62,207,142,0.1);
+    animation: fadeSlide 0.5s ease forwards;
+    opacity: 0;
+  }
+
+  .stat-row:last-child { border-bottom: none; }
+
+  .stat-row:nth-child(1) { animation-delay: 0.1s; }
+  .stat-row:nth-child(2) { animation-delay: 0.18s; }
+  .stat-row:nth-child(3) { animation-delay: 0.26s; }
+  .stat-row:nth-child(4) { animation-delay: 0.34s; }
+  .stat-row:nth-child(5) { animation-delay: 0.42s; }
+  .stat-row:nth-child(6) { animation-delay: 0.50s; }
+  .stat-row:nth-child(7) { animation-delay: 0.58s; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .stat-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--text-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .stat-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--mint-pale);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .stat-icon svg {
+    width: 14px; height: 14px;
+    fill: var(--mint-mid);
+  }
+
+  .stat-value {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--green-dark);
+    letter-spacing: 0.03em;
+    text-align: right;
+    max-width: 55%;
+    word-break: break-all;
+  }
+
+  /* ── DIVIDER ─────────────────────────────────── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 2rem 1.5rem;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(62,207,142,0.15);
+  }
+
+  .divider-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--mint);
+    opacity: 0.5;
+  }
+
+  /* ── LOGIN BUTTON ────────────────────────────── */
+  .btn-wrap {
+    padding: 0 2rem 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .button {
+    width: 100%;
+    padding: 0.95rem;
+    background: linear-gradient(135deg, var(--mint-mid), var(--green-mid));
+    color: var(--white);
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(29,184,122,0.35);
+    transition: box-shadow 0.3s, transform 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+
+  .button:hover {
+    box-shadow: 0 8px 32px rgba(29,184,122,0.5);
+    transform: translateY(-1px);
+  }
+
+  .button:active { transform: translateY(0); }
+
+  .button svg {
+    width: 16px; height: 16px;
+    fill: var(--white);
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER BRAND ────────────────────────────── */
+  .brand-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    font-size: 0.62rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+
+  .brand-footer strong {
+    color: var(--mint-mid);
+    font-weight: 500;
+  }
+</style>
+</head>
+
+<body>
+<div class="bg-grid"></div>
+
+<script language="JavaScript">
+  function openLogin() {
+    if (window.name != 'hotspot_logout') return true;
+    open('$(link-login)', '_blank', '');
+    window.close();
+    return false;
+  }
+</script>
+
+<div class="main">
+  <div class="box">
+
+    <!-- Header -->
+    <div class="card-header">
+      <div class="avatar">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 12c2.7 0 5-2.3 5-5s-2.3-5-5-5-5 2.3-5 5 2.3 5 5 5zm0 2c-3.3 0-10 1.7-10 5v2h20v-2c0-3.3-6.7-5-10-5z"/>
+        </svg>
+      </div>
+      <h3 id="user">$(username)</h3>
+      <div class="status-badge">Actuellement déconnecté</div>
+    </div>
+
+    <!-- Stats -->
+    <div class="card-body">
+      <div class="stats-grid">
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+            </div>
+            IP Address
+          </div>
+          <div class="stat-value">$(ip)</div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M4 4h16v2H4zm0 4h16v2H4zm0 4h10v2H4zm0 4h7v2H4z"/></svg>
+            </div>
+            MAC Address
+          </div>
+          <div class="stat-value">$(mac)</div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/></svg>
+            </div>
+            Temps de Connexion
+          </div>
+          <div class="stat-value">$(uptime)</div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+            </div>
+            Upload
+          </div>
+          <div class="stat-value">$(bytes-in-nice)</div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+            </div>
+            Download
+          </div>
+          <div class="stat-value">$(bytes-out-nice)</div>
+        </div>
+
+        $(if remain-bytes-total)
+        <div class="stat-row">
+          <div class="stat-label">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M11 17H9V8l-3.5 3.5-1.42-1.42L9 5.17l.59-.59.59.59 4.83 4.91-1.42 1.42L11 8v9zm7 .17V7h-2v13l4.5-4.5-1.42-1.41L18 17.17z"/></svg>
+            </div>
+            Temps restant
+          </div>
+          <div class="stat-value">$(remain-bytes-total-nice)</div>
+        </div>
+        $(endif)
+
+        $(if session-time-left)
+        <div class="stat-row">
+          <div class="stat-label">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+            </div>
+            Sisa Waktu
+          </div>
+          <div class="stat-value">$(session-time-left)</div>
+        </div>
+        $(endif)
+
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="divider">
+      <div class="divider-dot"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-dot"></div>
+    </div>
+
+    <!-- Login button -->
+    <div class="btn-wrap">
+      <form action="$(link-login)" name="login" onsubmit="return openLogin()">
+        <button class="button" type="submit">
+          <svg viewBox="0 0 24 24"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg>
+          Login
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="brand-footer">Réalisé par <strong>Anyxtech</strong> &nbsp;·&nbsp; Cactus Hotel</div>
+</div>
+
+<script type="text/javascript">
+  document.getElementById('title').innerHTML = window.location.hostname + " > logout";
+</script>
+</body>
+</html>
